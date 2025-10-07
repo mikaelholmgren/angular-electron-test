@@ -57,3 +57,30 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+
+## Electron (Desktop)
+
+This project is configured to run as a desktop app using Electron.
+
+- Development (watch + auto-start Electron after first build):
+
+  ```bash
+  npm run electron:dev
+  ```
+
+- One-off run (build then start Electron):
+
+  ```bash
+  npm run electron:start
+  ```
+
+- Produce a packaged app (Windows installer by default):
+
+  ```bash
+  npm run electron:build
+  ```
+
+Notes:
+- Angular is built with base-href set to `./` so the app works from the local file protocol inside Electron.
+- The Electron entry point is `electron/main.js`. Preload script: `electron/preload.js`.
